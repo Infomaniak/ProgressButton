@@ -75,12 +75,12 @@ private val textAnimationsAttachListener = object : View.OnAttachStateChangeList
         }
     }
 
-    override fun onViewAttachedToWindow(v: View?) {
+    override fun onViewAttachedToWindow(v: View) {
     }
 }
 
 private val drawablesAttachListener = object : View.OnAttachStateChangeListener {
-    override fun onViewDetachedFromWindow(v: View?) {
+    override fun onViewDetachedFromWindow(v: View) {
         if (activeViews.containsKey(v)) {
             activeViews[v]?.drawable?.apply {
                 if (this is Animatable) {
@@ -90,7 +90,7 @@ private val drawablesAttachListener = object : View.OnAttachStateChangeListener 
         }
     }
 
-    override fun onViewAttachedToWindow(v: View?) {
+    override fun onViewAttachedToWindow(v: View) {
         if (activeViews.containsKey(v)) {
             activeViews[v]?.drawable?.apply {
                 if (this is Animatable) {

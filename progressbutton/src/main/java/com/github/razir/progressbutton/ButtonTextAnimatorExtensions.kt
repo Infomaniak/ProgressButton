@@ -73,7 +73,7 @@ internal fun TextView.animateTextChange(newText: SpannableString?) {
             duration = params.fadeInMills
             setEvaluator(ArgbEvaluator())
             addListener(object : Animator.AnimatorListener {
-                override fun onAnimationRepeat(animation: Animator?) {
+                override fun onAnimationRepeat(animation: Animator) {
                 }
 
                 override fun onAnimationEnd(animation: Animator) {
