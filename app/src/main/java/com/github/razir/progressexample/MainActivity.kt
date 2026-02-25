@@ -2,35 +2,38 @@ package com.github.razir.progressexample
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import kotlinx.android.synthetic.main.activity_main.*
+import com.github.razir.progressexample.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityMainBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        openProgressButtons.setOnClickListener {
+        binding.openProgressButtons.setOnClickListener {
             startActivity(ProgressButtonsActivity.getStartIntent(this))
         }
 
-        openProgressButtonsJava.setOnClickListener {
+        binding.openProgressButtonsJava.setOnClickListener {
             startActivity(com.github.razir.progressexample.java.ProgressButtonsActivity.getStartIntent(this))
         }
 
-        openDrawableButtons.setOnClickListener {
+        binding.openDrawableButtons.setOnClickListener {
             startActivity(DrawableButtonsActivity.getStartIntent(this))
         }
 
-        openDrawableButtonsJava.setOnClickListener {
+        binding.openDrawableButtonsJava.setOnClickListener {
             startActivity(com.github.razir.progressexample.java.DrawableButtonsActivity.getStartIntent(this))
         }
 
-        openRecyclerView.setOnClickListener {
+        binding.openRecyclerView.setOnClickListener {
             startActivity(RecyclerViewActivity.getStartIntent(this))
         }
 
-        openRecyclerViewJava.setOnClickListener {
+        binding.openRecyclerViewJava.setOnClickListener {
             startActivity(com.github.razir.progressexample.java.RecyclerViewActivity.getStartIntent(this))
         }
     }

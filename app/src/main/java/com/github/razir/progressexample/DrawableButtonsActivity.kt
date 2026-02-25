@@ -9,9 +9,11 @@ import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.github.razir.progressbutton.*
-import kotlinx.android.synthetic.main.activity_drawable_buttons.*
+import com.github.razir.progressexample.databinding.ActivityDrawableButtonsBinding
 
 class DrawableButtonsActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityDrawableButtonsBinding
 
     companion object {
         fun getStartIntent(context: Context): Intent {
@@ -21,26 +23,25 @@ class DrawableButtonsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_drawable_buttons)
+        binding = ActivityDrawableButtonsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
+        binding.buttonAnimatedDrawable.attachTextChangeAnimator()
+        bindProgressButton(binding.buttonAnimatedDrawable)
 
-        buttonAnimatedDrawable.attachTextChangeAnimator()
-        bindProgressButton(buttonAnimatedDrawable)
+        binding.buttonProgressMixed.attachTextChangeAnimator()
+        bindProgressButton(binding.buttonProgressMixed)
 
-        buttonProgressMixed.attachTextChangeAnimator()
-        bindProgressButton(buttonProgressMixed)
-
-        buttonProgressMixed.setOnClickListener {
-            showMixed(buttonProgressMixed)
+        binding.buttonProgressMixed.setOnClickListener {
+            showMixed(binding.buttonProgressMixed)
         }
-        buttonAnimatedDrawable.setOnClickListener {
-            showAnimatedDrawable(buttonAnimatedDrawable)
+        binding.buttonAnimatedDrawable.setOnClickListener {
+            showAnimatedDrawable(binding.buttonAnimatedDrawable)
         }
     }
 
     private fun showMixed(button: Button) {
         val animatedDrawable = ContextCompat.getDrawable(this, R.drawable.animated_check)!!
-        //Defined bounds are required for your drawable
         val drawableSize = resources.getDimensionPixelSize(R.dimen.doneSize)
         animatedDrawable.setBounds(0, 0, drawableSize, drawableSize)
 
@@ -49,7 +50,6 @@ class DrawableButtonsActivity : AppCompatActivity() {
             progressColor = Color.WHITE
         }
         button.isEnabled = false
-
 
         Handler().postDelayed({
             button.isEnabled = true
@@ -65,7 +65,6 @@ class DrawableButtonsActivity : AppCompatActivity() {
 
     private fun showAnimatedDrawable(button: Button) {
         val animatedDrawable = ContextCompat.getDrawable(this, R.drawable.animated_check)!!
-        //Defined bounds are required for your drawable
         val drawableSize = resources.getDimensionPixelSize(R.dimen.doneSize)
         animatedDrawable.setBounds(0, 0, drawableSize, drawableSize)
         button.isEnabled = false

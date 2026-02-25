@@ -15,10 +15,12 @@ import com.github.razir.progressbutton.attachTextChangeAnimator
 import com.github.razir.progressbutton.bindProgressButton
 import com.github.razir.progressbutton.cleanUpDrawable
 import com.github.razir.progressbutton.showProgress
-import kotlinx.android.synthetic.main.activity_rv.*
-import kotlinx.android.synthetic.main.item_button.view.*
+import com.github.razir.progressexample.databinding.ActivityRvBinding
+import com.github.razir.progressexample.databinding.ItemButtonBinding
 
 class RecyclerViewActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityRvBinding
 
     companion object {
         fun getStartIntent(context: Context): Intent {
@@ -28,22 +30,22 @@ class RecyclerViewActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_rv)
-        rv.apply {
+        binding = ActivityRvBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        binding.rv.apply {
             layoutManager = LinearLayoutManager(context)
             adapter = ButtonsAdapter(this@RecyclerViewActivity)
         }
     }
 }
 
-
 class ButtonsAdapter(private val lifecycleOwner: LifecycleOwner) : RecyclerView.Adapter<ButtonsAdapter.Holder>() {
 
     var inProgress = mutableSetOf<Int>()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_button, parent, false)
-        return Holder(view)
+        val binding = ItemButtonBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return Holder(binding, lifecycleOwner, inProgress)
     }
 
     override fun getItemCount() = 100
@@ -52,31 +54,31 @@ class ButtonsAdapter(private val lifecycleOwner: LifecycleOwner) : RecyclerView.
         holder.bind(position)
     }
 
-    inner class Holder(view: View) : RecyclerView.ViewHolder(view) {
+    class Holder(
+        private val binding: ItemButtonBinding,
+        private val lifecycleOwner: LifecycleOwner,
+        private val inProgress: MutableSet<Int>
+    ) : RecyclerView.ViewHolder(binding.root) {
+
         init {
-            itemView.apply {
-                buttonProgress.attachTextChangeAnimator()
-                lifecycleOwner.bindProgressButton(buttonProgress)
-                buttonProgress.setOnClickListener {
-                    inProgress.add(adapterPosition)
-                    buttonProgress.showProgress {
-                        progressColor = Color.WHITE
-                    }
+            binding.buttonProgress.attachTextChangeAnimator()
+            lifecycleOwner.bindProgressButton(binding.buttonProgress)
+            binding.buttonProgress.setOnClickListener {
+                inProgress.add(adapterPosition)
+                binding.buttonProgress.showProgress {
+                    progressColor = Color.WHITE
                 }
             }
         }
 
         fun bind(position: Int) {
-
-            itemView.apply {
-                number.text = "position #$position"
-                buttonProgress.cleanUpDrawable()
-                if (!inProgress.contains(position)) {
-                    buttonProgress.setText(R.string.submit)
-                } else {
-                    buttonProgress.showProgress {
-                        progressColor = Color.WHITE
-                    }
+            binding.number.text = "position #$position"
+            binding.buttonProgress.cleanUpDrawable()
+            if (!inProgress.contains(position)) {
+                binding.buttonProgress.setText(R.string.submit)
+            } else {
+                binding.buttonProgress.showProgress {
+                    progressColor = Color.WHITE
                 }
             }
         }
