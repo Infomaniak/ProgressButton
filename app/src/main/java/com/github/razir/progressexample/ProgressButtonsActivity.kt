@@ -8,9 +8,11 @@ import android.os.Handler
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import com.github.razir.progressbutton.*
-import kotlinx.android.synthetic.main.activity_progress_buttons.*
+import com.github.razir.progressexample.databinding.ActivityProgressButtonsBinding
 
 class ProgressButtonsActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityProgressButtonsBinding
 
     companion object {
         fun getStartIntent(context: Context): Intent {
@@ -20,35 +22,34 @@ class ProgressButtonsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_progress_buttons)
+        binding = ActivityProgressButtonsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        bindProgressButton(buttonProgressRightText)
-        bindProgressButton(buttonProgressLeftText)
-        bindProgressButton(buttonProgressCenter)
-        bindProgressButton(buttonProgressCustomStyle)
+        bindProgressButton(binding.buttonProgressRightText)
+        bindProgressButton(binding.buttonProgressLeftText)
+        bindProgressButton(binding.buttonProgressCenter)
+        bindProgressButton(binding.buttonProgressCustomStyle)
 
-
-        buttonProgressRightText.attachTextChangeAnimator()
-        buttonProgressLeftText.attachTextChangeAnimator()
-        buttonProgressCustomStyle.attachTextChangeAnimator()
-        buttonProgressCenter.attachTextChangeAnimator {
+        binding.buttonProgressRightText.attachTextChangeAnimator()
+        binding.buttonProgressLeftText.attachTextChangeAnimator()
+        binding.buttonProgressCustomStyle.attachTextChangeAnimator()
+        binding.buttonProgressCenter.attachTextChangeAnimator {
             fadeInMills = 300
             fadeOutMills = 300
         }
 
-        buttonProgressRightText.setOnClickListener {
-            showProgressRight(buttonProgressRightText)
+        binding.buttonProgressRightText.setOnClickListener {
+            showProgressRight(binding.buttonProgressRightText)
         }
-        buttonProgressLeftText.setOnClickListener {
-            showProgressLeft(buttonProgressLeftText)
+        binding.buttonProgressLeftText.setOnClickListener {
+            showProgressLeft(binding.buttonProgressLeftText)
         }
-        buttonProgressCenter.setOnClickListener {
-            showProgressCenter(buttonProgressCenter)
+        binding.buttonProgressCenter.setOnClickListener {
+            showProgressCenter(binding.buttonProgressCenter)
         }
-        buttonProgressCustomStyle.setOnClickListener {
-            showProgressCustom(buttonProgressCustomStyle)
+        binding.buttonProgressCustomStyle.setOnClickListener {
+            showProgressCustom(binding.buttonProgressCustomStyle)
         }
-
     }
 
     private fun showProgressRight(button: Button) {
@@ -106,4 +107,3 @@ class ProgressButtonsActivity : AppCompatActivity() {
         }, 5000)
     }
 }
-
