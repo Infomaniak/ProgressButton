@@ -7,18 +7,21 @@ import android.text.Spanned
 import android.text.TextUtils
 import android.text.method.TransformationMethod
 import android.view.View
+import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.os.ConfigurationCompat
 import java.util.*
 
 class AllCapsSpannedTransformationMethod(context: Context) : TransformationMethod {
 
 
-    private val locale: Locale? = context.resources.configuration.locale
+    private val locale: Locale =  ConfigurationCompat.getLocales(context.resources.configuration).get(0) ?: Locale.getDefault()
 
     override fun getTransformation(source: CharSequence?, view: View): CharSequence? {
         if (source == null) {
             return null
         }
-        val upperCaseText = source.toString().toUpperCase(locale ?: Locale.getDefault())
+        val upperCaseText = source.toString().uppercase(locale)
         if (source is Spanned) {
             val spannable = SpannableString(upperCaseText)
             TextUtils.copySpansFrom(source, 0, source.length, null, spannable, 0)
