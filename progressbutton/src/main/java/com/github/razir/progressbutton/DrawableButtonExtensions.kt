@@ -11,6 +11,7 @@ import androidx.annotation.StringRes
 import androidx.appcompat.text.AllCapsTransformationMethod
 import androidx.core.content.ContextCompat
 import androidx.swiperefreshlayout.widget.CircularProgressDrawable
+import java.lang.ref.WeakReference
 
 /**
  *   Shows progress on the button with defined params.
@@ -186,12 +187,13 @@ private fun TextView.showDrawable(
 }
 
 private fun setupDrawableCallback(textView: TextView, drawable: Drawable) {
+    val viewReference = WeakReference(textView)
     val callback = object : Drawable.Callback {
         override fun unscheduleDrawable(who: Drawable, what: Runnable) {
         }
 
         override fun invalidateDrawable(who: Drawable) {
-            textView.invalidate()
+            viewReference.get()?.invalidate()
         }
 
         override fun scheduleDrawable(who: Drawable, what: Runnable, `when`: Long) {
